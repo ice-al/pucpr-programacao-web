@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel='stylesheet'
+        href='https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+    <link rel='stylesheet'
+        href='https://cdn-uicons.flaticon.com/2.6.0/uicons-bold-straight/css/uicons-bold-straight.css'>
+    <link rel='stylesheet'
+        href='https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-rounded/css/uicons-solid-rounded.css'>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="shortcut icon" href="icon/formAction.png" type="image/x-icon">
+    <title>Form Action</title>
+</head>
+
+ <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f9f9f9;
+      color: black;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #eee;
+    }
+  </style>
+</head>
+<body>
+  <h1>Dados Recebidos</h1>
+  <div id="resultado"></div>
+
+  <script>
+    const resultado = document.getElementById('resultado');
+  const params = new URLSearchParams(window.location.search);
+
+  if ([...params].length === 0) {
+    resultado.innerHTML = "<p>Nenhum dado foi recebido.</p>";
+  } else {
+    let html = "<table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody>";
+    params.forEach((valor, chave) => {
+      html += `<tr><td>${chave}</td><td>${decodeURIComponent(valor)}</td></tr>`;
+    });
+    html += "</tbody></table>";
+    resultado.innerHTML = html;
+  }
+  </script>
+</body>
+</html>

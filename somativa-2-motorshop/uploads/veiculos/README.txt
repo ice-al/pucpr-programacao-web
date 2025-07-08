@@ -1,0 +1,1 @@
+as imagens a seguir foram usadas nos testes

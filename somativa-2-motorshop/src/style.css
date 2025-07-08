@@ -1,0 +1,18 @@
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #444444;
+    border-radius: 10px;
+    border: 2px solid #000000;
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #444444 #000000;
+}
